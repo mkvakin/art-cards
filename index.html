@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Art Cards</title>
+<meta name="description" content="Browse famous works by 70 modern artists, then test yourself: see a work and pick who made it from five names.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="#gallery"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="20" height="20" fill="#1732d1"/><rect x="22" width="10" height="20" fill="#ffdf3d"/><rect y="22" width="20" height="10" fill="#e4352b"/></svg>Art Cards</a>
+  <nav aria-label="Main">
+    <a href="#gallery" id="nav-gallery">Gallery</a>
+    <a href="#cards" id="nav-cards">Memory cards</a>
+  </nav>
+</header>
+
+<main id="gallery">
+  <div class="tools">
+    <input id="search" type="search" placeholder="Find an artist or a work" aria-label="Find an artist or a work" autocomplete="off">
+    <div class="seg" id="gallery-group" role="group" aria-label="Which artists to show"></div>
+    <select id="jump" aria-label="Jump to an artist"></select>
+  </div>
+  <div class="cols">
+    <aside><ol id="index"></ol></aside>
+    <div id="rows"></div>
+  </div>
+  <p id="none" hidden>No artist or work matches that search.</p>
+</main>
+
+<main id="cards" hidden>
+  <section class="wall" id="wall"></section>
+  <section class="panel" id="panel" aria-live="polite"></section>
+</main>
+
+<footer>Pictures load from <a href="https://www.wikiart.org/">WikiArt</a> and belong to their rights holders. <a href="https://github.com/mkvakin/art-cards">Source code</a></footer>
+
+<dialog id="viewer" aria-label="Artwork">
+  <button class="close" id="v-close" aria-label="Close">✕</button>
+  <button class="side prev" id="v-prev" aria-label="Previous work">←</button>
+  <img id="v-img" alt="">
+  <button class="side next" id="v-next" aria-label="Next work">→</button>
+  <p id="v-cap"></p>
+</dialog>
+
+<noscript>Art Cards needs JavaScript.</noscript>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
