@@ -171,7 +171,7 @@ function drawCard() {
   const img = new Image();
   img.referrerPolicy = "no-referrer"; img.alt = "The artwork to identify";
   guard(img, work, () => { // The picture is gone: swap in another work by the same artist.
-    if (card.picked) return;
+    if (card.picked || round?.cards[round.at] !== card) return;
     card.work = work.artist.works[(work.i + 1) % work.artist.works.length]; drawCard();
   });
   img.onclick = () => { if (card.picked) openViewer([card.work], 0); };
@@ -186,7 +186,7 @@ function drawPanel() {
   const card = round.cards[round.at], { work, picked, options } = card, a = work.artist;
   const right = round.cards.filter(c => c.picked === c.work.artist).length;
   const last = round.at === round.cards.length - 1;
-  $("panel").innerHTML = `<p class="score"><span>Card ${round.at + 1} of ${round.cards.length}</span><span>${right} right</span></p>
+  $("panel").innerHTML = `<div class="score"><span>Card ${round.at + 1} of ${round.cards.length}, ${right} right</span><button id="over">Start over</button></div>
     <div class="bar" aria-hidden="true">${round.cards.map((c, i) => `<i class="${c.picked ? (c.picked === c.work.artist ? "ok" : "no") : i === round.at ? "now" : ""}"></i>`).join("")}</div>
     <h1>${picked ? (picked === a ? "Right" : `No, it’s ${esc(a.name)}`) : "Who made this?"}</h1>
     <div class="opts">${options.map((o, i) => {
@@ -195,6 +195,7 @@ function drawPanel() {
     }).join("")}</div>
     ${picked ? `<div class="told"><p><strong>${esc(work.title)}</strong>${work.year ? `, ${work.year}` : ""}</p><p>${esc(a.tip)}</p>
       <div class="acts"><button class="go" id="next">${last ? "See your result" : "Next card"}</button><a href="#${a.id}">More by ${esc(a.name)}</a></div></div>` : ""}`;
+  $("over").onclick = () => { drawSetup(); $("start").focus({ preventScroll: true }); scrollTo(0, 0); };
   if (picked) { $("next").onclick = next; $("next").focus({ preventScroll: true }); if (innerWidth <= 900) $("next").scrollIntoView({ block: "nearest" }); }
 }
 $("panel").addEventListener("click", e => { const b = e.target.closest(".opts button"); if (b) answer(+b.dataset.i); });

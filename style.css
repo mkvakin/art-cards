@@ -55,7 +55,8 @@ body.quiz footer{display:none}
 .panel :focus-visible{outline-color:#fff}
 .panel h1{margin:0 0 16px;font-size:clamp(28px,3vw,40px);line-height:1.05;letter-spacing:-.02em}
 .panel a{color:#fff}
-.score{display:flex;justify-content:space-between;gap:12px;margin:0 0 8px}
+.score{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:-10px 0 4px}
+.score button{min-height:44px;padding:0;border:0;background:none;color:#fff;text-decoration:underline;text-underline-offset:3px}
 .bar{display:flex;gap:3px;margin-bottom:24px}
 .bar i{flex:1;height:8px;background:#ffffff3d}
 .bar .ok{background:var(--yellow)}.bar .no{background:var(--red)}.bar .now{background:#fff}
@@ -109,7 +110,7 @@ dialog a{color:#fff}
   .opts .dim{display:none}
   .wall:has(.missed){height:auto}
   .panel{padding:12px 20px 24px;overflow:visible}
-  .panel h1{margin-bottom:12px;font-size:26px}.bar{margin-bottom:12px}.told{margin-top:12px}.opts button{min-height:46px}.score{margin-bottom:4px}.acts{margin-top:12px}
+  .panel h1{margin-bottom:12px;font-size:26px}.bar{margin-bottom:12px}.told{margin-top:12px}.opts button{min-height:46px}.score{margin:-6px 0 0}.acts{margin-top:12px}
 }
 @media(max-width:600px){
   header{padding:0 16px;gap:10px}nav{gap:16px}nav a{font-size:16px}.logo svg{display:none}
